@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MarketOfExile · PoE2 currency prices</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>MarketOfExile</h1>
+      <span class="sub">PoE2 currency exchange prices, hourly</span>
+    </div>
+    <div class="updated" id="updated"></div>
+  </header>
+
+  <section class="controls" aria-label="Filters">
+    <label>League
+      <select id="league"></select>
+    </label>
+    <label>Show prices in
+      <select id="unit">
+        <option value="auto">Auto (Div or Ex)</option>
+        <option value="ex">Exalted Orbs</option>
+        <option value="div">Divine Orbs</option>
+        <option value="chaos">Chaos Orbs</option>
+      </select>
+    </label>
+    <label>Category
+      <select id="category"><option value="">All</option></select>
+    </label>
+    <label class="grow">Search
+      <input id="search" type="search" placeholder="Item name…" autocomplete="off">
+    </label>
+    <label class="check">
+      <input id="showThin" type="checkbox"> Show thinly traded items
+    </label>
+  </section>
+
+  <section class="tiles" id="tiles" aria-label="Headline rates"></section>
+
+  <section class="detail" id="detail" hidden>
+    <div class="detail-head">
+      <div>
+        <h2 id="detailName"></h2>
+        <div class="detail-prices" id="detailPrices"></div>
+      </div>
+      <button type="button" id="detailClose" class="ghost" aria-label="Close chart">Close</button>
+    </div>
+    <div class="chart" id="chart"></div>
+    <p class="note" id="detailNote"></p>
+  </section>
+
+  <main>
+    <table class="prices no-fc" id="table">
+      <thead>
+        <tr>
+          <th data-sort="name" class="left">Item</th>
+          <th data-sort="price">Price</th>
+          <th data-sort="chg_1h">1h</th>
+          <th data-sort="chg_24h">24h</th>
+          <th class="nosort">Trend</th>
+          <th data-sort="fc_1h" class="fc hide-sm" title="Forecast change over the next hour (GRU model)">Next 1h</th>
+          <th data-sort="fc_3h" class="fc hide-sm" title="Forecast change over the next 3 hours (GRU model)">3h</th>
+          <th data-sort="fc_6h" class="fc" title="Forecast change over the next 6 hours (GRU model)">6h</th>
+          <th data-sort="volume_24h">Traded (24h)</th>
+          <th data-sort="n_pairs" title="Markets this item traded in during its last hour">Pairs</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No items match.</p>
+  </main>
+
+  <footer>
+    Prices are solved from GGG's hourly currency exchange summaries, in Exalted Orbs, then converted
+    with the same hour's Divine and Chaos rates. Thin items (few markets or little volume) are noisy.
+    Click a row for its chart.
+    <span id="fcNote" hidden>Forecasts ("Next 1h / 3h / 6h") come from a GRU model for the 50 most traded items per
+    league. In backtests on the first week of six leagues it beat "no change" every time, but only by
+    2 to 8% of the error: typical misses are larger than the forecast moves, so read them as a lean, not a promise.</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
